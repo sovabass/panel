@@ -1,0 +1,15 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Kopiraj package.json
+COPY package*.json ./
+
+# Instaliraj dependencies
+RUN npm install --legacy-peer-deps
+
+# Eksponuj port
+EXPOSE 3001
+
+# Pokreni dev server
+CMD ["npm", "run", "dev"]
